@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>EMUVERSE — EMULATOR</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #080808;
+  color: #fff;
+  min-height: 100vh;
+  padding-bottom: 85px;
+}
+
+header {
+  height: 72px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #202020;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #777;
+}
+
+.version {
+  font-size: 10px;
+  color: #777;
+  margin-top: 4px;
+  letter-spacing: 2px;
+}
+
+.profile {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #191919;
+  border: 1px solid #303030;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 22px 18px;
+}
+
+.welcome {
+  margin: 12px 0 25px;
+}
+
+.welcome h1 {
+  font-size: 28px;
+  letter-spacing: -1px;
+}
+
+.welcome p {
+  color: #777;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.hero {
+  background: linear-gradient(135deg,#1b1b1b,#101010);
+  border: 1px solid #292929;
+  border-radius: 19px;
+  padding: 22px;
+  min-height: 165px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "E";
+  position: absolute;
+  right: 12px;
+  top: -35px;
+  font-size: 190px;
+  font-weight: 900;
+  color: #ffffff08;
+}
+
+.hero small {
+  color: #999;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.hero h2 {
+  font-size: 24px;
+  margin-top: 15px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero p {
+  font-size: 12px;
+  color: #888;
+  margin-top: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  margin-top: 29px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.section-header h2 {
+  font-size: 17px;
+}
+
+.section-header span {
+  color: #777;
+  font-size: 11px;
+}
+
+.search {
+  width: 100%;
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  padding: 15px;
+  color: white;
+  outline: none;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+.search:focus {
+  border-color: #777;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 11px;
+}
+
+.quick-card {
+  background: #141414;
+  border: 1px solid #292929;
+  border-radius: 14px;
+  padding: 17px;
+  cursor: pointer;
+  text-align: left;
+  color: white;
+}
+
+.quick-card:active {
+  background: #222;
+}
+
+.quick-card .symbol {
+  font-size: 23px;
+  margin-bottom: 13px;
+}
+
+.quick-card h3 {
+  font-size: 13px;
+}
+
+.quick-card p {
+  color: #777;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.empty {
+  padding: 23px;
+  background: #121212;
+  border: 1px dashed #303030;
+  border-radius: 13px;
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: #101010;
+  border-top: 1px solid #252525;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 10;
+}
+
+.nav-button {
+  background: none;
+  border: none;
+  color: #777;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.nav-button b {
+  font-size: 20px;
+}
+
+.nav-button.active {
+  color: white;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.page-title {
+  font-size: 27px;
+  margin: 12px 0 8px;
+}
+
+.page-description {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.setting {
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  padding: 17px;
+  margin-bottom: 10px;
+}
+
+.setting p {
+  font-size: 13px;
+}
+
+.setting small {
+  color: #777;
+  display: block;
+  margin-top: 6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <div class="logo">EMU<span>VERSE</span></div>
+    <div class="version">EMULATOR · 0.1.0</div>
+  </div>
+  <div class="profile">E</div>
+</header>
+
+<main>
+
+<section class="page active" id="home">
+
+  <div class="welcome">
+    <h1>Welcome to Emuverse.</h1>
+    <p>Your gaming universe starts here.</p>
+  </div>
+
+  <div class="hero">
+    <small>YOUR GAMING SPACE</small>
+    <h2>Play without limits.</h2>
+    <p>One place for all your games.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h2>Quick access</h2>
+      <span>EMUVERSE</span>
+    </div>
+
+    <div class="quick-grid">
+
+      <button class="quick-card" onclick="openPage('library')">
+        <div class="symbol">▦</div>
+        <h3>Game Library</h3>
+        <p>Your game collection</p>
+      </button>
+
+      <button class="quick-card" onclick="openPage('emulators')">
+        <div class="symbol">◈</div>
+        <h3>Emulators</h3>
+        <p>Gaming platforms</p>
+      </button>
+
+      <button class="quick-card" onclick="openPage('performance')">
+        <div class="symbol">◉</div>
+        <h3>Performance</h3>
+        <p>Device monitoring</p>
+      </button>
+
+      <button class="quick-card" onclick="openPage('settings')">
+        <div class="symbol">⚙</div>
+        <h3>Settings</h3>
+        <p>Customize Emuverse</p>
+      </button>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h2>Recently played</h2>
+      <span>0 GAMES</span>
+    </div>
+    <div class="empty">Your gaming history will appear here.</div>
+  </div>
+
+</section>
+
+<section class="page" id="library">
+  <h1 class="page-title">Game Library</h1>
+  <p class="page-description">All your games in one place.</p>
+  <input class="search" placeholder="Search games...">
+  <div class="section">
+    <div class="empty">Your library is currently empty.</div>
+  </div>
+</section>
+
+<section class="page" id="emulators">
+  <h1 class="page-title">Emulators</h1>
+  <p class="page-description">Your emulation center.</p>
+  <div class="empty">Emulator support is coming soon.</div>
+</section>
+
+<section class="page" id="performance">
+  <h1 class="page-title">Performance</h1>
+  <p class="page-description">Monitor your gaming device.</p>
+  <div class="empty">Performance monitoring is coming soon.</div>
+</section>
+
+<section class="page" id="settings">
+  <h1 class="page-title">Settings</h1>
+  <p class="page-description">Personalize your experience.</p>
+
+  <div class="setting">
+    <p>Application</p>
+    <small>EMUVERSE — EMULATOR</small>
+  </div>
+
+  <div class="setting">
+    <p>Version</p>
+    <small>0.1.0 Prototype</small>
+  </div>
+
+  <div class="setting">
+    <p>Appearance</p>
+    <small>Minimal Dark Theme</small>
+  </div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-button active" onclick="openPage('home',this)">
+    <b>⌂</b>Home
+  </button>
+  <button class="nav-button" onclick="openPage('library',this)">
+    <b>▦</b>Library
+  </button>
+  <button class="nav-button" onclick="openPage('emulators',this)">
+    <b>◈</b>Emulators
+  </button>
+  <button class="nav-button" onclick="openPage('settings',this)">
+    <b>⚙</b>Settings
+  </button>
+</nav>
+
+<script>
+function openPage(id,button) {
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.nav-button').forEach(nav => {
+    nav.classList.remove('active');
+  });
+
+  if(button) {
+    button.classList.add('active');
+  } else {
+    const index = ['home','library','emulators','settings'].indexOf(id);
+    if(index !== -1) {
+      document.querySelectorAll('.nav-button')[index]
+        .classList.add('active');
+    }
+  }
+
+  window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
